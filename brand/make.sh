@@ -9,7 +9,7 @@ shot() {
 }
 shot share.html 1200,630 share.png &
 shot app.html 512,512 icon-512.png &
-shot icon.svg 64,64 icon-32.png &
+shot small.html 512,512 icon-32.png &
 wait
 python - <<'P'
 from PIL import Image
