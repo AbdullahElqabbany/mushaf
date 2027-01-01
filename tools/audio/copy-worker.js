@@ -60,6 +60,10 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const copier = f => env.COPIER.get(env.COPIER.idFromName(f));
+    if (pathname === "/list") { // what is in the bucket, a thousand at a time
+      const { objects, truncated, cursor } = await env.AUDIO.list({ cursor: new URL(request.url).searchParams.get("cursor") ?? undefined, prefix: new URL(request.url).searchParams.get("prefix") ?? undefined });
+      return Response.json({ files: objects.map(o => [o.key, o.size, o.etag]), cursor: truncated ? cursor : null });
+    }
     if (pathname === "/start") await Promise.all(FOLDERS.map(f => copier(f).start(f)));
     else if (pathname !== "/status") return new Response("Not found", { status: 404 });
     return Response.json(Object.fromEntries(await Promise.all(FOLDERS.map(async f => [f, await copier(f).status()]))));

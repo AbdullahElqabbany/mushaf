@@ -1,0 +1,14 @@
+{
+  // ayatulquran.com on Cloudflare: the files of site/, and worker.js for the audio
+  "name": "ayatulquran",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "site" },
+  "routes": [
+    { "pattern": "ayatulquran.com", "custom_domain": true },
+    { "pattern": "www.ayatulquran.com", "custom_domain": true }
+  ],
+  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "mushaf-audio" }]
+}
