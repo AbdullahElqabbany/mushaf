@@ -196,7 +196,7 @@ async function open(p, s, a, mark = false) {
   if (d.l.some(l => l[0] === "b")) await font(1); // the basmalah is set in the letters of page 1
   if (mine !== turn) return; // another page was asked for meanwhile
   const fresh = p !== page || !$("quran").firstChild;
-  if (s == null && now && !now.basmalah && pageOf(now) === p) [s, a, mark] = [now.s, now.a, true]; // back on the page that is being recited
+  if (s == null && now && pageOf(now) === p) [s, a, mark] = [now.s, now.a, !now.basmalah]; // back on the page that is being recited
   if (s == null) [s, a] = d.l.find(l => Array.isArray(l[0]))[0];
   [page, surah, ayah, picked] = [p, s, a, mark];
   if (fresh) draw(d);
@@ -390,7 +390,7 @@ async function advance() {
 }
 function toggle() {
   if (on) { on = false; audio.pause(); return paint(); }
-  if (now && pageOf(now) === page && (!picked || (surah === now.s && ayah === now.a))) {
+  if (now && surah === now.s && ayah === now.a) {
     on = true; paint();
     return stale ? (resting = false, say(now)) : audio.play();
   }
