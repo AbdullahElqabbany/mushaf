@@ -8,11 +8,11 @@
 body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:46px 60px;display:grid;grid-template-columns:470px 1fr;gap:56px;background:#f8f7f0;color:#12303f;overflow:hidden}
 #page{border:1px solid #4f7f93;box-shadow:0 0 0 5px #fdfcf8,0 0 0 9px #4f7f93;background:#fdfcf8;display:grid;align-content:center;text-align:center;font:33px/1.86 p1}
 #page div{white-space:nowrap}#page h2{margin:0 0 6px;font:700 29px/1.8 Amiri}
-#name{align-self:center;text-align:center}img{width:196px}
-h1{margin:14px 0 10px;font:700 66px/1.35 Amiri}p{margin:0;font:400 27px/1.75 Readex;color:#566d78}
+#name{align-self:center;text-align:center}img{width:216px}
+h1{margin:14px 0 10px;font:700 84px/1.35 Amiri}p{margin:0;font:400 31px/1.75 Readex;color:#566d78}
 </style>
 <div id="page"></div>
-<div id="name"><img src="logo.svg"><h1>المصحف<br>وتفسير السعدي</h1><p>اقرأ وافهم واستمع<br>بصوت الحصري والمنشاوي</p></div>
+<div id="name"><img src="logo.svg"><h1>آيات القرآن</h1><p>اقرأ وافهم واستمع</p></div>
 <script type="module">
 const d = await (await fetch("../data/pages/1.json")).json();
 document.getElementById("page").innerHTML = "<h2>سورة الفاتحة</h2>" + d.l.slice(1).map(l => `<div>${l.map(x => x[2]).join(" ")}</div>`).join("");

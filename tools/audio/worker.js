@@ -2,6 +2,16 @@ const PATH = /^\/(Husary_128kbps|Husary_128kbps_Mujawwad|Husary_Muallim_128kbps|
 const CORS = { "Access-Control-Allow-Origin": "*" };
 const notFound = () => new Response("Not found", { status: 404, headers: CORS });
 
+// A file that is not in the bucket yet comes from the site it is copied from.
+async function fromSource(request, key) {
+  const range = request.headers.get("Range");
+  const r = await fetch(`https://everyayah.com/data/${key}`, { method: request.method, headers: range ? { Range: range } : {} });
+  if (!r.ok) return notFound();
+  const headers = new Headers({ ...CORS, "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400" });
+  for (const h of ["Content-Length", "Content-Range"]) if (r.headers.has(h)) headers.set(h, r.headers.get(h));
+  return new Response(r.body, { status: r.status, headers });
+}
+
 // null: ignore the header and send the whole file. false: cannot be satisfied (416).
 function parseRange(header, size) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(header ?? "");
@@ -27,7 +37,7 @@ export default {
 
     // A plain GET reads once. The other cases need the size or the ETag first.
     let object = get && !wanted && !cached ? await env.AUDIO.get(key) : await env.AUDIO.head(key);
-    if (!object) return notFound();
+    if (!object) return fromSource(request, key);
 
     const headers = new Headers({
       ...CORS,

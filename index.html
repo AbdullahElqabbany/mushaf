@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المصحف وتفسير السعدي: قراءة القرآن والاستماع إليه</title>
-<meta name="description" content="اقرأ القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانبه تفسير السعدي، واستمع إلى الحصري والمنشاوي مرتلًا ومجودًا ومعلمًا مع تكرار الآيات للحفظ.">
+<title>آيات القرآن: المصحف والتفسير والتلاوة</title>
+<meta name="description" content="اقرأ وافهم واستمع. القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانب كل صفحة تفسيرها، والتلاوة بأصوات كبار القراء مع تكرار الآيات للحفظ والمراجعة.">
 <link rel="canonical" href="https://abdullahelqabbany.github.io/mushaf/">
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png">
@@ -12,16 +12,16 @@
 <meta name="theme-color" content="#f8f7f0">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="المصحف وتفسير السعدي">
-<meta property="og:title" content="المصحف وتفسير السعدي">
-<meta property="og:description" content="اقرأ القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانبه تفسير السعدي، واستمع إلى الحصري والمنشاوي مرتلًا ومجودًا ومعلمًا مع تكرار الآيات للحفظ.">
+<meta property="og:site_name" content="آيات القرآن">
+<meta property="og:title" content="آيات القرآن">
+<meta property="og:description" content="اقرأ وافهم واستمع. القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانب كل صفحة تفسيرها، والتلاوة بأصوات كبار القراء مع تكرار الآيات للحفظ والمراجعة.">
 <meta property="og:url" content="https://abdullahelqabbany.github.io/mushaf/">
 <meta property="og:image" content="https://abdullahelqabbany.github.io/mushaf/brand/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="المصحف وتفسير السعدي، وبجانب الاسم صفحة سورة الفاتحة">
+<meta property="og:image:alt" content="آيات القرآن، وبجانب الاسم صفحة سورة الفاتحة">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"المصحف وتفسير السعدي","url":"https://abdullahelqabbany.github.io/mushaf/","inLanguage":"ar","isAccessibleForFree":true,"description":"اقرأ القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانبه تفسير السعدي، واستمع إلى الحصري والمنشاوي مرتلًا ومجودًا ومعلمًا مع تكرار الآيات للحفظ."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"آيات القرآن","url":"https://abdullahelqabbany.github.io/mushaf/","inLanguage":"ar","isAccessibleForFree":true,"description":"اقرأ وافهم واستمع. القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانب كل صفحة تفسيرها، والتلاوة بأصوات كبار القراء مع تكرار الآيات للحفظ والمراجعة."}</script>
 <style>
 @font-face{font-family:Amiri;font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Amiri;font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
@@ -43,6 +43,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)} /* for search engines and screen readers */
 nav{grid-area:top;display:flex;align-items:center;gap:10px;padding-inline:var(--side)}
 nav button{display:flex;align-items:center;gap:8px;height:44px;padding-inline:18px 14px;border-radius:22px;background:var(--paper);box-shadow:0 1px 5px #12303f22;white-space:nowrap}
+nav button *{pointer-events:none}
 nav svg{width:15px;height:15px;color:var(--soft)}
 nav>span{margin-inline-start:12px;color:var(--soft);white-space:nowrap}
 nav img{position:absolute;inset-inline-start:13px;width:42px;height:42px}
@@ -83,7 +84,7 @@ nav [aria-expanded=true]{color:var(--pick)}
 #menu .on{color:var(--pick);background:var(--pickbg)}
 #menu.names button{font:400 21px/1.5 var(--ar);padding-block:3px}
 #menu small{display:block;font:400 12px/1.3 var(--ui);color:var(--soft)}
-#menu.few{width:360px;grid-template-columns:repeat(3,1fr)}
+#menu.few{width:min(360px,calc(100vw - 24px));grid-template-columns:repeat(3,1fr)}
 #menu.few button{padding-block:8px}#menu.few small{font-size:14px}
 
 /* The repetition settings */
@@ -119,7 +120,7 @@ nav [aria-expanded=true]{color:var(--pick)}
 @media(max-width:480px){nav>button svg{display:none}nav button{padding-inline:6px}#again span:has(+b:not(:empty)){display:none}}
 </style>
 
-<h1>المصحف وتفسير السعدي</h1>
+<h1>آيات القرآن</h1>
 <nav>
   <img src="brand/logo.svg" alt="">
   <button data-menu="surah" aria-haspopup="true" aria-expanded="false"></button>
@@ -159,14 +160,14 @@ const { surahs, pages, juz } = index;
 let page = 1, surah = 1, ayah = 1, picked = false;
 
 // The recitations: reciter, style, folder
-const AUDIO = "https://everyayah.com/data";
+const AUDIO = "https://mushaf-audio.faqiralerts.workers.dev"; // tools/audio/worker.js, on Cloudflare
 const voices = [
   ["الحصري", "مرتل", "Husary_128kbps"], ["الحصري", "مجود", "Husary_128kbps_Mujawwad"], ["الحصري", "معلم", "Husary_Muallim_128kbps"],
   ["المنشاوي", "مرتل", "Minshawy_Murattal_128kbps"], ["المنشاوي", "مجود", "Minshawy_Mujawwad_192kbps"], ["المنشاوي", "معلم", "Minshawy_Teacher_128kbps"],
 ];
 let voice = 0; try { if (voices[localStorage.getItem("voice")]) voice = +localStorage.getItem("voice"); } catch {}
 const audio = new Audio();
-let on = false, now, coming, plan, repeat = null, resting = false, stale = false; // explained under "Listening"
+let on = false, now, coming, plan, repeat = null, resting = false, stale = false, held; // explained under "Listening"
 const pageOf = c => pages[c.s - 1][c.a - 1];
 
 // The letters of each page are a font of their own, so a page is shown only when its font is here.
@@ -182,6 +183,13 @@ function el(tag, text, cls) {
   return x;
 }
 
+function note(text) {
+  $("note").textContent = `${text} تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.`;
+  $("note").showPopover();
+  clearTimeout(note.end);
+  note.end = setTimeout(() => $("note").hidePopover(), 6000);
+}
+
 const sideBySide = () => getComputedStyle(document.body).display === "grid";
 
 function label() {
@@ -189,11 +197,19 @@ function label() {
   for (const b of document.querySelectorAll("[data-menu]")) b.innerHTML = `<span>${say[b.dataset.menu]}</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>`;
 }
 
-let turn = 0, shown;
+let turn = 0, want = 1, shown; // want: the page asked for last, also while it loads
 async function open(p, s, a, mark = false) {
   const mine = ++turn;
-  const d = await load(p);
-  if (d.l.some(l => l[0] === "b")) await font(1); // the basmalah is set in the letters of page 1
+  want = p;
+  let d;
+  try {
+    d = await load(p);
+    if (d.l.some(l => l[0] === "b")) await font(1); // the basmalah is set in the letters of page 1
+  } catch {
+    if (mine !== turn) return;
+    if (!(on && now && pageOf(now) === p)) want = page; // the recitation tries its page again at the next verse
+    return note("تعذّر فتح الصفحة.");
+  }
   if (mine !== turn) return; // another page was asked for meanwhile
   const fresh = p !== page || !$("quran").firstChild;
   if (s == null && now && pageOf(now) === p) [s, a, mark] = [now.s, now.a, !now.basmalah]; // back on the page that is being recited
@@ -208,6 +224,10 @@ async function open(p, s, a, mark = false) {
   if (same) ;
   else if (sideBySide()) $("tafsir").scrollTo({ top: !at || first ? 0 : (at.previousElementSibling?.tagName === "H2" ? at.previousElementSibling : at).offsetTop - $("tafsir").offsetTop - 4, behavior: fresh ? "instant" : "smooth" });
   else if (fresh) scrollTo(0, 0);
+  if (on && picked && !sideBySide() && $("quran").getBoundingClientRect().bottom > innerHeight / 2) { // keep the recited verse in view, unless she is down at the tafsir
+    const marks = [...$("quran").querySelectorAll(".on")].map(x => x.getBoundingClientRect());
+    if (marks[0].top < 64 || marks.at(-1).bottom > innerHeight - 68) scrollBy({ top: marks[0].top - 76, behavior: fresh ? "instant" : "smooth" });
+  }
   label();
   $("back").disabled = page === 1; $("next").disabled = page === 604;
   const here = picked ? `#${surah}:${ayah}` : `#${page}`;
@@ -255,28 +275,36 @@ function draw(d) {
 }
 
 const go = (s, a, mark = true) => open(pages[s - 1][a - 1], s, a, mark);
-const step = n => { const p = page + n; if (p >= 1 && p <= 604) open(p); };
+const step = n => { const p = want + n; if (p >= 1 && p <= 604) open(p); };
 $("back").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 addEventListener("keydown", e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || $("menu").matches(":popover-open")) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("[popover]:not(#note):popover-open")) return;
   if (e.key === "ArrowLeft" || e.key === "PageDown") step(1);
   else if (e.key === "ArrowRight" || e.key === "PageUp") step(-1);
   else return;
   e.preventDefault();
 });
+// A tap beside an open panel closes it, and does nothing else.
+let shut = false;
+addEventListener("pointerdown", e => {
+  const panel = [$("menu"), $("repeat")].find(x => x.matches(":popover-open"));
+  shut = !!panel && !panel.contains(e.target);
+  if (shut && !e.target.closest("nav button")) panel.hidePopover();
+}, true);
+
 // Choosing a verse or a surah moves the recitation there too, if it is on. Turning pages does not.
 const choose = (s, a, mark) => on ? listen(s, a, inside(repeat, s, a) ? repeat : null) : go(s, a, mark);
 $("quran").onclick = async e => {
   const x = e.target.closest("[data-s]");
-  if (!x) return;
+  if (!x || shut) return;
   const quiet = !on;
   await choose(+x.dataset.s, +x.dataset.a);
   if (quiet && !sideBySide()) $("tafsir").querySelector(".on")?.scrollIntoView({ behavior: "smooth" });
 };
 $("tafsir").onclick = e => {
   const x = e.target.closest("section");
-  if (x && !on && !String(getSelection())) go(+x.dataset.s, Math.max(+x.dataset.a, pages[x.dataset.s - 1].indexOf(page) + 1)); // a passage can begin on the page before
+  if (x && !shut && !on && !String(getSelection())) go(+x.dataset.s, Math.max(+x.dataset.a, pages[x.dataset.s - 1].indexOf(page) + 1)); // a passage can begin on the page before
 };
 
 // The menus: how many choices, which one is on, how a choice looks, what it opens, and the width of a choice
@@ -284,8 +312,8 @@ const menus = {
   surah: () => [114, surah, i => `<small>${num(i)}</small>${surahs[i - 1][0]}`, i => choose(i, 1, false), 104],
   juz: () => [30, juz.findLastIndex(x => x <= page) + 1, num, i => open(juz[i - 1]), 74],
   page: () => [604, page, num, i => open(i), 58],
-  ayah: () => [surahs[surah - 1][1], ayah, num, i => choose(surah, i), 58],
-  voice: () => [6, voice + 1, i => `<small>${voices[i - 1][0]}</small>${voices[i - 1][1]}`, i => speakWith(i - 1), 100],
+  ayah: (s = surah) => [surahs[s - 1][1], ayah, num, i => choose(s, i), 58], // the recitation can reach the next surah while this is open
+  voice: () => [voices.length, voice + 1, i => `<small>${voices[i - 1][0]}</small>${voices[i - 1][1]}`, i => speakWith(i - 1), 100],
 };
 // Put a small panel under its button, or over it when the button is at the foot of the screen
 function place(box, b, width) {
@@ -303,7 +331,7 @@ for (const b of document.querySelectorAll("[data-menu]")) {
     const [count, chosen, look, act, cell] = menus[b.dataset.menu]();
     $("menu").hidePopover();
     $("menu").className = { surah: "names", voice: "few" }[b.dataset.menu] ?? "";
-    if (b.dataset.menu === "voice") place($("menu"), b, 360); else $("menu").style.inset = "";
+    if (b.dataset.menu === "voice") place($("menu"), b, Math.min(360, innerWidth - 24)); else $("menu").style.inset = "";
     $("menu").style.setProperty("--cell", `${cell}px`);
     $("menu").replaceChildren(...Array.from({ length: count }, (_, i) => {
       const x = el("button", null, i + 1 === chosen ? "on" : "");
@@ -322,6 +350,7 @@ $("menu").addEventListener("beforetoggle", e => { if (e.newState === "closed" &&
 // A plan gives the clips one after the other: a verse, or the basmalah before the first verse of a surah.
 //   now, coming     the clip being recited and the one after it
 //   on              it is playing, and not paused
+//   stale           the clip in the player is not the one to go on with: the reciter changed, or it did not load
 //   resting         the wait between two recitations, which is played as silence so that it can be paused like any clip
 //   repeat          { from, to, times, rounds, wait } while her repetition settings are in use
 function* recitation(s, a, r) {
@@ -367,7 +396,7 @@ function silence(seconds) {
 function sound(src) {
   stale = false;
   audio.src = src;
-  audio.play().catch(e => { if (e.name === "NotAllowedError") { on = false; paint(); } });
+  audio.play().catch(e => { if (e.name === "NotAllowedError") halt(); });
 }
 const say = c => sound(kept.get(file(c)) ?? file(c));
 function listen(s, a, r = null) {
@@ -385,23 +414,27 @@ async function advance() {
   paint();
   if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: `سورة ${surahs[now.s - 1][0]}، الآية ${num(now.a)}`, artist: `${voices[voice][0]}، ${voices[voice][1]}` });
   // Go along with the recitation, unless she has turned to another page to read
-  const along = !before || page === pageOf(before);
+  const along = !before || want === pageOf(before) || want === pageOf(now);
   if (along && !(picked && surah === now.s && ayah === now.a)) await go(now.s, now.a, !now.basmalah);
 }
+// Pause, and remember what is on the screen: play goes on from here if she chooses nothing else meanwhile.
+const spot = () => [page, surah, ayah, picked].join();
+function halt() { [on, held] = [false, spot()]; paint(); }
+function again() { [on, resting] = [true, false]; say(now); keep(coming); paint(); } // the verse from its beginning
 function toggle() {
-  if (on) { on = false; audio.pause(); return paint(); }
-  if (now && surah === now.s && ayah === now.a) {
-    on = true; paint();
-    return stale ? (resting = false, say(now)) : audio.play();
-  }
-  listen(surah, ayah, inside(repeat, surah, ayah) ? repeat : null);
+  if (!$("quran").firstChild) return;
+  if (on) { halt(); return audio.pause(); }
+  if (!now || !(held === spot() || (surah === now.s && ayah === now.a))) return listen(surah, ayah, inside(repeat, surah, ayah) ? repeat : null);
+  if (stale) return again();
+  on = true; paint(); keep(coming);
+  audio.play().catch(() => {});
 }
 function speakWith(i) {
+  if (i === voice) return;
   voice = i;
   try { localStorage.setItem("voice", i); } catch {}
   label();
-  stale = true;
-  if (on) { resting = false; say(now); keep(coming); }
+  if (on) again(); else stale = true;
 }
 function paint() {
   $("play").innerHTML = `<svg viewBox="0 0 24 24"><path d="${on ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M8 5v14l11-7z"}"/></svg>`;
@@ -411,17 +444,11 @@ function paint() {
   $("again").querySelector("b").textContent = of > 1 ? (of === Infinity ? num(n) : `${num(n)} من ${num(of)}`) : "";
 }
 audio.onended = advance;
-audio.onplay = () => { if (!on) { on = true; paint(); } }; // from the keys of the device
-audio.onpause = () => { if (on && !audio.ended && audio.currentTime > 0) { on = false; paint(); } };
-audio.onerror = () => {
-  [on, stale] = [false, true];
-  paint();
-  $("note").textContent = "تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.";
-  $("note").showPopover();
-  setTimeout(() => $("note").hidePopover(), 6000);
-};
+audio.onplay = () => { if (on || !now) return; if (stale) again(); else { on = true; paint(); } }; // from the keys of the device
+audio.onpause = () => { if (on && audio.paused && !audio.ended) halt(); };
+audio.onerror = () => { stale = true; halt(); note("تعذّر تشغيل التلاوة."); };
 $("play").onclick = toggle;
-addEventListener("keydown", e => { if (e.key === " " && !e.target.closest("button,select,[popover]")) { e.preventDefault(); toggle(); } });
+addEventListener("keydown", e => { if (e.key === " " && !e.target.closest?.("button,select,[popover]")) { e.preventDefault(); if (!e.repeat) toggle(); } });
 
 // Her repetition settings
 const form = $("repeat").elements;
@@ -459,6 +486,7 @@ $("repeat").onsubmit = e => {
 };
 $("quit").onclick = () => { // the recitation goes on from here without repeating
   $("repeat").hidePopover();
+  if (!now) return; // it came to its end meanwhile
   [repeat, plan] = [null, recitation(now.s, now.a, null)];
   plan.next(); if (now.a === 1 && now.s !== 1 && now.s !== 9 && !now.basmalah) plan.next();
   coming = plan.next().value;

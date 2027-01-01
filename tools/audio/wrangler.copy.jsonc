@@ -1,0 +1,10 @@
+{
+  "name": "mushaf-audio-copy",
+  "main": "copy-worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [{ "binding": "AUDIO", "bucket_name": "mushaf-audio" }],
+  "durable_objects": { "bindings": [{ "name": "COPIER", "class_name": "Copier" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Copier"] }]
+}

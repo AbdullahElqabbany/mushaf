@@ -1,6 +1,6 @@
-# Mushaf
+# Ayat al-Quran (آيات القرآن)
 
-A simple Arabic website for reading the Quran with Tafsir al-Sa'di. The Mus'haf page is on the right. The tafsir of its verses is on the left.
+A simple Arabic website for reading the Quran with a tafsir beside it. The Mus'haf page is on the right. The tafsir of its verses is on the left: al-Sa'di for now, with more to come.
 
 ## Run it
 
@@ -20,7 +20,7 @@ Then open http://localhost:8790. The site is plain files, with no build step for
 | `brand/` | the logo, the icons and the picture for shared links; `make.sh` draws the PNG files |
 | `tools/fetch.py` | downloads the sources into `raw/` (not in git) |
 | `tools/build.py` | turns `raw/` into `data/`, and stops if a verse or a line is missing |
-| `tools/audio/` | uploads the recitations to Cloudflare and serves them |
+| `tools/audio/` | copies the recitations to Cloudflare and serves them |
 | `audio/` | the recitations (not in git, about 18.5 GB) |
 
 ## Sources
@@ -38,16 +38,17 @@ The style follows asaneed.net: one beige surface, Amiri for the text, Readex Pro
 - Two reciters (al-Husari and al-Minshawi) in three styles each: murattal, mujawwad and teaching.
 - The verse being recited is marked, and the page turns by itself. If the reader turns to another page, the recitation goes on and the page stays.
 - Repetition: from verse, to verse, times for each verse, times for the whole passage, and the wait between recitations.
-- The audio comes from the address in `AUDIO`, near the top of the script in `index.html`. Now this is everyayah.com.
+- The audio comes from the address in `AUDIO`, near the top of the script in `index.html`. This is a small Cloudflare Worker, `tools/audio/worker.js`, over a storage bucket (R2). A file that is not in the bucket comes from everyayah.com.
 
-## Host the audio on Cloudflare
+## Put the audio on Cloudflare
 
-Put the six zips from everyayah.com in `audio/zip/` and unpack the verses into `audio/files/{folder}/`. Switch on R2 for the account. Then:
+`tools/audio/copy-worker.js` copies the files from everyayah.com inside Cloudflare, so no computer has to stay on. `manifest.txt` in the bucket lists the files and their MD5 sums. To add a reciter, add the folder to the two workers, to the manifest and to `voices` in `index.html`. Then:
 
 ```
 export CLOUDFLARE_ACCOUNT_ID=...
-node tools/audio/upload.mjs
+npx wrangler@4 r2 object put mushaf-audio/manifest.txt --file audio/manifest.txt --remote
+npx wrangler@4 deploy -c tools/audio/wrangler.copy.jsonc
 npx wrangler@4 deploy -c tools/audio/wrangler.jsonc
 ```
 
-The last command prints an address. Set `AUDIO` to it. If the upload stops, run it again: it skips the files that are there.
+Open `/start` on the address of the copy worker, and `/status` to see how far it is. Delete the copy worker when it is done.
