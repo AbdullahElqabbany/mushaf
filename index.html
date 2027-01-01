@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f7f0">
+<title>المصحف وتفسير السعدي</title>
+<style>
+@font-face{font-family:Amiri;font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;src:url(fonts/amiri-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Readex;font-weight:160 700;src:url(fonts/readex-arabic.woff2);unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Readex;font-weight:160 700;src:url(fonts/readex-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+/* The colours and the two typefaces are those of asaneed.net. Pink means chosen. */
+:root{--land:#f8f7f0;--paper:#fff;--ink:#12303f;--soft:#566d78;--pick:#b8265f;--pickbg:#f6e6ea;--line:#cdd6d3;--frame:#4f7f93;--page:#fdfcf8;--top:64px;--side:68px;
+--ui:Readex,system-ui,sans-serif;--ar:Amiri,"Traditional Arabic",serif;color-scheme:light;
+--fs:min((100dvh - var(--top) - 50px)/26.1,(50vw - var(--side) - 30px)/17)} /* the size of the Mus'haf's letters: 15 lines fill the height */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--land);color:var(--ink);font:400 17px/1.6 var(--ui);overflow:hidden;display:grid;
+grid-template:var(--top) minmax(0,1fr)/var(--side) auto minmax(0,1fr) var(--side);grid-template-areas:"top top top top" "back quran tafsir next"}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--pick);outline-offset:2px;border-radius:8px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+nav{grid-area:top;display:flex;align-items:center;gap:10px;padding-inline:var(--side)}
+nav button{display:flex;align-items:center;gap:8px;height:44px;padding-inline:18px 14px;border-radius:22px;background:var(--paper);box-shadow:0 1px 5px #12303f22;white-space:nowrap}
+nav svg{width:15px;height:15px;color:var(--soft)}
+nav span{margin-inline-start:auto;color:var(--soft)}
+nav [aria-expanded=true]{color:var(--pick)}
+
+.turn{align-self:center;justify-self:center;width:46px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 1px 5px #12303f22}
+.turn:disabled{opacity:.35;cursor:default}
+#back{grid-area:back}#next{grid-area:next}
+
+/* the frame of the Mus'haf page: a strong line outside and a fine one inside, as in print */
+#quran{grid-area:quran;align-self:start;position:relative;margin:7px;width:calc(var(--fs)*17);border:1px solid var(--frame);box-shadow:0 0 0 4px var(--page),0 0 0 7px var(--frame);background:var(--page);font-size:var(--fs);line-height:1.74;text-align:justify;text-align-last:justify;word-spacing:-.2em;white-space:nowrap;user-select:none;padding:10px .3em;min-height:calc(var(--fs)*26.1 + 22px)}
+#quran.short{display:grid;align-content:center}
+#quran>div{height:1.74em}
+#quran .mid{text-align-last:center;word-spacing:0}
+#quran span{cursor:pointer;border-radius:.25em}
+#quran .on{background:var(--pickbg)}
+#quran .title{display:flex;align-items:center;gap:.6em;padding-inline:.4em;font:700 .86em/2.02 var(--ar);word-spacing:0}
+#quran .title::before,#quran .title::after{content:"";flex:1;height:1px;background:#12303f40}
+
+#tafsir{grid-area:tafsir;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c9d2d2 transparent;padding:8px 24px 40vh;margin:0 20px 15px 0;border:1px solid var(--line);font:400 clamp(20px,1.55vw,26px)/1.75 var(--ar)}
+#tafsir h2{margin:0;font:700 1.1em/2 var(--ar)}#tafsir h2:not(:first-child){padding-top:.4em}
+#tafsir section{padding-bottom:.55em;cursor:pointer}
+#tafsir p{margin:0;text-align:justify}
+#tafsir b{font-weight:400;color:var(--soft);margin-inline-end:.4em}
+#tafsir i{font-style:normal;color:#1b5a77}
+#tafsir .on b{color:var(--pick);font-weight:700}
+
+/* One panel serves the four menus */
+#menu{position:fixed;inset:var(--top) var(--side) auto;margin:0;width:auto;max-height:calc(100dvh - var(--top) - 16px);overflow-y:auto;border:0;border-radius:14px;padding:14px;background:var(--paper);color:var(--ink);box-shadow:0 4px 24px #12303f33}
+#menu:popover-open{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cell),1fr));gap:2px}
+#menu button{padding:5px 4px;border-radius:10px;text-align:center}
+#menu button:hover{background:var(--land)}
+#menu .on{color:var(--pick);background:var(--pickbg)}
+#menu.names button{font:400 21px/1.5 var(--ar);padding-block:3px}
+#menu small{display:block;font:400 12px/1.3 var(--ui);color:var(--soft)}
+
+/* A phone, or a tablet held upright: the tafsir goes under the page */
+@media(max-width:899px),(max-aspect-ratio:1/1){
+ :root{--side:12px;--top:60px;--fs:calc((100vw - 32px)/17)}
+ body{display:block;overflow:auto;height:auto}
+ nav{position:sticky;top:0;z-index:2;height:var(--top);background:var(--land);gap:6px}
+ nav span{display:none}
+ nav button{flex:auto;justify-content:center;padding-inline:8px;gap:4px;font-size:clamp(12.5px,3.6vw,17px)}
+ #quran{margin:7px auto}
+ #tafsir{margin:16px 0 0;border:0;border-top:1px solid var(--line);padding:16px 16px 90px;overflow:visible}
+ #tafsir section{scroll-margin-top:calc(var(--top) + 8px)}
+ body::after{content:"";position:fixed;inset:auto 0 0;height:64px;background:var(--land);border-top:1px solid var(--line)} /* the arrows never lie over the text */
+ .turn{position:fixed;bottom:8px;z-index:2}#back{inset-inline-start:16px}#next{inset-inline-end:16px}
+}
+</style>
+
+<nav>
+  <button data-menu="surah" aria-haspopup="true" aria-expanded="false"></button>
+  <button data-menu="juz" aria-haspopup="true" aria-expanded="false"></button>
+  <button data-menu="page" aria-haspopup="true" aria-expanded="false"></button>
+  <button data-menu="ayah" aria-haspopup="true" aria-expanded="false"></button>
+  <span>تفسير السعدي</span>
+</nav>
+<button class="turn" id="back" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+<main id="quran" aria-label="صفحة المصحف"></main>
+<article id="tafsir" aria-label="تفسير السعدي" tabindex="-1"></article>
+<button class="turn" id="next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<div id="menu" popover></div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const num = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const get = url => fetch(url).then(r => { if (!r.ok) throw Error(url); return r.json(); });
+const index = await get("data/index.json");
+const { surahs, pages, juz } = index;
+
+// What is open. picked: one verse was chosen, so it is marked on both pages.
+let page = 1, surah = 1, ayah = 1, picked = false;
+
+// The letters of each page are a font of their own, so a page is shown only when its font is here.
+const loaded = {};
+const font = p => loaded[p] ??= new FontFace(`p${p}`, `url(fonts/p${p}.woff2)`).load().then(f => document.fonts.add(f), e => { delete loaded[p]; throw e; });
+const data = {};
+const load = p => Promise.all([data[p] ??= get(`data/pages/${p}.json`).catch(e => { delete data[p]; throw e; }), font(p)]).then(r => r[0]);
+
+function el(tag, text, cls) {
+  const x = document.createElement(tag);
+  if (text != null) x.textContent = text;
+  if (cls) x.className = cls;
+  return x;
+}
+
+const sideBySide = () => getComputedStyle(document.body).display === "grid";
+
+let turn = 0;
+async function open(p, s, a, mark = false) {
+  const mine = ++turn;
+  const d = await load(p);
+  if (d.l.some(l => l[0] === "b")) await font(1); // the basmalah is set in the letters of page 1
+  if (mine !== turn) return; // another page was asked for meanwhile
+  const fresh = p !== page || !$("quran").firstChild;
+  if (s == null) [s, a] = d.l.find(l => Array.isArray(l[0]))[0];
+  [page, surah, ayah, picked] = [p, s, a, mark];
+  if (fresh) draw(d);
+  for (const x of document.querySelectorAll("[data-s]")) x.classList.toggle("on", picked && +x.dataset.s === surah && +x.dataset.a <= ayah && ayah <= +x.dataset.b);
+  const at = [...$("tafsir").querySelectorAll("section")].findLast(x => +x.dataset.s < surah || (+x.dataset.s === surah && +x.dataset.a <= ayah));
+  const first = at && at === $("tafsir").querySelector("section");
+  if (sideBySide()) $("tafsir").scrollTo({ top: !at || first ? 0 : (at.previousElementSibling?.tagName === "H2" ? at.previousElementSibling : at).offsetTop - $("tafsir").offsetTop - 4, behavior: fresh ? "instant" : "smooth" });
+  else if (fresh) scrollTo(0, 0);
+  const say = { surah: surahs[surah - 1][0], juz: `الجزء ${num(juz.findLastIndex(x => x <= page) + 1)}`, page: `الصفحة ${num(page)}`, ayah: `الآية ${num(ayah)}` };
+  for (const b of document.querySelectorAll("[data-menu]")) b.innerHTML = `${say[b.dataset.menu]}<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>`;
+  $("back").disabled = page === 1; $("next").disabled = page === 604;
+  const here = picked ? `#${surah}:${ayah}` : `#${page}`;
+  history.replaceState(null, "", here);
+  try { localStorage.setItem("here", here); } catch {}
+  for (const n of [page + 1, page - 1]) if (n >= 1 && n <= 604) load(n).catch(() => {});
+}
+
+// Full lines are spread to the edges, as in print. The last line of a surah and the lines of pages 1 and 2 stand in the middle.
+const ruler = document.createElement("canvas").getContext("2d");
+function wide(l, p) {
+  if (l[0] === "b" || p < 3) return false;
+  ruler.font = `100px p${p}`;
+  return ruler.measureText(l.map(x => x[2]).join("").replaceAll(" ", "")).width > 1430;
+}
+
+function draw(d) {
+  $("quran").className = page < 3 ? "short" : "";
+  $("quran").replaceChildren(...d.l.map(l => {
+    if (l[0] === "h") return el("div", `سورة ${surahs[l[1] - 1][0]}`, "title");
+    const line = el("div", null, wide(l, page) ? "" : "mid");
+    line.style.fontFamily = l[0] === "b" ? "p1" : `p${page}`;
+    if (l[0] === "b") line.textContent = index.basmalah;
+    else for (const [s, a, text] of l) {
+      const x = el("span", text);
+      Object.assign(x.dataset, { s, a, b: a });
+      line.append(line.firstChild ? " " : "", x);
+    }
+    return line;
+  }));
+  let last = d.t.every(x => x[0] === d.t[0][0]) ? d.t[0][0] : 0; // the names stand over the tafsir only where the page has two surahs
+  $("tafsir").replaceChildren(...d.t.flatMap(([s, a, b, text]) => {
+    const box = el("section");
+    Object.assign(box.dataset, { s, a, b });
+    text.split("\n").forEach((t, i) => {
+      const p = el("p");
+      if (!i) p.append(el("b", a === b ? num(a) : `${num(a)} - ${num(b)}`));
+      for (const part of t.split(/(\{[^{}]*\})/)) p.append(part[0] === "{" ? el("i", num(part)) : num(part));
+      box.append(p);
+    });
+    const head = s !== last ? [el("h2", `سورة ${surahs[s - 1][0]}`)] : [];
+    last = s;
+    return [...head, box];
+  }));
+}
+
+const go = (s, a, mark = true) => open(pages[s - 1][a - 1], s, a, mark);
+const step = n => { const p = page + n; if (p >= 1 && p <= 604) open(p); };
+$("back").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || $("menu").matches(":popover-open")) return;
+  if (e.key === "ArrowLeft" || e.key === "PageDown") step(1);
+  else if (e.key === "ArrowRight" || e.key === "PageUp") step(-1);
+  else return;
+  e.preventDefault();
+});
+$("quran").onclick = e => { const x = e.target.closest("[data-s]"); if (x) go(+x.dataset.s, +x.dataset.a).then(() => { if (!sideBySide()) $("tafsir").querySelector(".on")?.scrollIntoView({ behavior: "smooth" }); }); };
+$("tafsir").onclick = e => { const x = e.target.closest("section"); if (x && !String(getSelection())) go(+x.dataset.s, pages[x.dataset.s - 1].indexOf(page) + 1 > +x.dataset.a ? pages[x.dataset.s - 1].indexOf(page) + 1 : +x.dataset.a); };
+
+// The menus: how many choices, which one is on, how a choice looks, what it opens, and the width of a choice
+const menus = {
+  surah: () => [114, surah, i => `<small>${num(i)}</small>${surahs[i - 1][0]}`, i => go(i, 1, false), 104],
+  juz: () => [30, juz.findLastIndex(x => x <= page) + 1, num, i => open(juz[i - 1]), 74],
+  page: () => [604, page, num, i => open(i), 58],
+  ayah: () => [surahs[surah - 1][1], ayah, num, i => go(surah, i), 58],
+};
+let from; // the button whose menu is open
+for (const b of document.querySelectorAll("[data-menu]")) {
+  b.popoverTargetElement = $("menu");
+  b.popoverTargetAction = "show";
+  b.addEventListener("click", e => {
+    e.preventDefault();
+    if (from === b) return $("menu").hidePopover();
+    const [count, on, look, choose, cell] = menus[b.dataset.menu]();
+    $("menu").hidePopover();
+    $("menu").className = b.dataset.menu === "surah" ? "names" : "";
+    $("menu").style.setProperty("--cell", `${cell}px`);
+    $("menu").replaceChildren(...Array.from({ length: count }, (_, i) => {
+      const x = el("button", null, i + 1 === on ? "on" : "");
+      x.innerHTML = look(i + 1);
+      x.onclick = () => { $("menu").hidePopover(); choose(i + 1); };
+      return x;
+    }));
+    $("menu").showPopover({ source: b });
+    from = b; b.setAttribute("aria-expanded", true);
+    $("menu").querySelector(".on")?.scrollIntoView({ block: "center" });
+  });
+}
+$("menu").addEventListener("beforetoggle", e => { if (e.newState === "closed" && from) { from.setAttribute("aria-expanded", false); const b = from; setTimeout(() => { if (from === b && !$("menu").matches(":popover-open")) from = null; }); } });
+
+// Open where she stopped. An address can name a page (#3) or a verse (#2:6).
+function start(here) {
+  const [, s, a] = here.match(/^#(\d+)(?::(\d+))?$/) ?? [];
+  if (a && pages[s - 1]?.[a - 1]) return go(+s, +a);
+  return open(!a && s >= 1 && s <= 604 ? +s : 1);
+}
+let saved = ""; try { saved = localStorage.getItem("here") ?? ""; } catch {}
+await Promise.all([document.fonts.load("20px Amiri", "س:"), document.fonts.load("700 20px Amiri", "س")]).catch(() => {}); // a late font would move the lines after the jump to a verse
+start(location.hash || saved);
+addEventListener("hashchange", () => start(location.hash));
+</script>
