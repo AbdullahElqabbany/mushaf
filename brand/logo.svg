@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="المصحف وتفسير السعدي">
+  <g fill="#12303f" stroke="#12303f" stroke-width="7" stroke-linejoin="round"><path d="M26 26h76v76H26z"/><path d="m64 10.3 53.7 53.7L64 117.7 10.3 64z"/></g>
+  <path d="M64 15.5 78.2 29.7H98.3V49.8L112.5 64 98.3 78.2V98.3H78.2L64 112.5 49.8 98.3H29.7V78.2L15.5 64 29.7 49.8V29.7H49.8z" fill="none" stroke="#c9b27c" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M65.3 47.5c8-5 17.5-6.5 27.5-4.8v37.5c-10-1.7-19.5-.2-27.5 4.8z" fill="#fdfcf8"/>
+  <path d="M62.7 47.5c-8-5-17.5-6.5-27.5-4.8v37.5c10-1.7 19.5-.2 27.5 4.8z" fill="#f1eee0"/>
+  <path d="M69.3 52.2c6-3.2 12.5-4.3 19.5-3.7v26.8c-7-.6-13.5.5-19.5 3.7z" fill="none" stroke="#4f7f93" stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#4f7f93" stroke-width="1.7" stroke-linecap="round"><path d="M73.3 58.3c3.6-1.6 7.5-2.3 11.5-2.3M73.3 64.3c3.6-1.6 7.5-2.3 11.5-2.3M73.3 70.3c3.6-1.6 7.5-2.3 11.5-2.3"/><path d="M58 54.5c-5.5-2.5-11.5-3.7-18-3.5M58 60.5c-5.5-2.5-11.5-3.7-18-3.5M58 66.5c-5.5-2.5-11.5-3.7-18-3.5M58 72.5c-3-1.4-6-2.3-9-2.8"/></g>
+  <path d="M61.2 82h5.6v17l-2.8-3.2-2.8 3.2z" fill="#b8265f"/>
+</svg>

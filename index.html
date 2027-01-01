@@ -2,9 +2,26 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<title>المصحف وتفسير السعدي: قراءة القرآن والاستماع إليه</title>
+<meta name="description" content="اقرأ القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانبه تفسير السعدي، واستمع إلى الحصري والمنشاوي مرتلًا ومجودًا ومعلمًا مع تكرار الآيات للحفظ.">
+<link rel="canonical" href="https://abdullahelqabbany.github.io/mushaf/">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#f8f7f0">
-<title>المصحف وتفسير السعدي</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="المصحف وتفسير السعدي">
+<meta property="og:title" content="المصحف وتفسير السعدي">
+<meta property="og:description" content="اقرأ القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانبه تفسير السعدي، واستمع إلى الحصري والمنشاوي مرتلًا ومجودًا ومعلمًا مع تكرار الآيات للحفظ.">
+<meta property="og:url" content="https://abdullahelqabbany.github.io/mushaf/">
+<meta property="og:image" content="https://abdullahelqabbany.github.io/mushaf/brand/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="المصحف وتفسير السعدي، وبجانب الاسم صفحة سورة الفاتحة">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"المصحف وتفسير السعدي","url":"https://abdullahelqabbany.github.io/mushaf/","inLanguage":"ar","isAccessibleForFree":true,"description":"اقرأ القرآن الكريم صفحةً صفحة بخط مصحف المدينة، وبجانبه تفسير السعدي، واستمع إلى الحصري والمنشاوي مرتلًا ومجودًا ومعلمًا مع تكرار الآيات للحفظ."}</script>
 <style>
 @font-face{font-family:Amiri;font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Amiri;font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
@@ -23,10 +40,16 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--pick);outline-offset:2px;border-radius:8px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)} /* for search engines and screen readers */
 nav{grid-area:top;display:flex;align-items:center;gap:10px;padding-inline:var(--side)}
 nav button{display:flex;align-items:center;gap:8px;height:44px;padding-inline:18px 14px;border-radius:22px;background:var(--paper);box-shadow:0 1px 5px #12303f22;white-space:nowrap}
 nav svg{width:15px;height:15px;color:var(--soft)}
-nav span{margin-inline-start:auto;color:var(--soft)}
+nav>span{margin-inline-start:12px;color:var(--soft);white-space:nowrap}
+nav img{position:absolute;inset-inline-start:13px;width:42px;height:42px}
+#listen{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+#listen #play{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;background:var(--ink);color:#fff}
+#play svg{width:22px;height:22px;color:inherit;fill:currentColor}
+#again.on{color:var(--pick)}#again b{font-weight:400}#again b:empty,#again b:not(:empty)+svg{display:none}
 nav [aria-expanded=true]{color:var(--pick)}
 
 .turn{align-self:center;justify-self:center;width:46px;height:48px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 1px 5px #12303f22}
@@ -45,7 +68,8 @@ nav [aria-expanded=true]{color:var(--pick)}
 
 #tafsir{grid-area:tafsir;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c9d2d2 transparent;padding:8px 24px 40vh;margin:0 20px 15px 0;border:1px solid var(--line);font:400 clamp(20px,1.55vw,26px)/1.75 var(--ar)}
 #tafsir h2{margin:0;font:700 1.1em/2 var(--ar)}#tafsir h2:not(:first-child){padding-top:.4em}
-#tafsir section{padding-bottom:.55em;cursor:pointer}
+#tafsir section{padding:.1em 12px .3em;margin:0 -12px .25em;border-radius:10px;cursor:pointer}
+#tafsir .on{background:#faf0f1}
 #tafsir p{margin:0;text-align:justify}
 #tafsir b{font-weight:400;color:var(--soft);margin-inline-end:.4em}
 #tafsir i{font-style:normal;color:#1b5a77}
@@ -59,27 +83,54 @@ nav [aria-expanded=true]{color:var(--pick)}
 #menu .on{color:var(--pick);background:var(--pickbg)}
 #menu.names button{font:400 21px/1.5 var(--ar);padding-block:3px}
 #menu small{display:block;font:400 12px/1.3 var(--ui);color:var(--soft)}
+#menu.few{width:360px;grid-template-columns:repeat(3,1fr)}
+#menu.few button{padding-block:8px}#menu.few small{font-size:14px}
+
+/* The repetition settings */
+#repeat{position:fixed;margin:0;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow-y:auto;border:0;border-radius:14px;padding:18px 20px;background:var(--paper);color:var(--ink);box-shadow:0 4px 24px #12303f33}
+#repeat:popover-open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;align-items:center}
+#repeat p{grid-column:1/-1;display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr);gap:8px;align-items:center;margin:0}
+#repeat select{width:100%;height:46px;padding-inline:10px;border:1px solid var(--line);border-radius:10px;background:var(--land);font:inherit;color:inherit}
+#repeat div{grid-column:1/-1;display:flex;gap:10px;margin-top:6px}
+#repeat button{flex:1;height:48px;border-radius:24px;text-align:center;background:var(--ink);color:#fff}
+#repeat #quit{background:none;color:var(--pick);border:1px solid var(--pick)}
+[hidden]{display:none!important}
+
+#note{position:fixed;inset:auto 0 84px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);border:0;border-radius:14px;padding:12px 20px;background:var(--ink);color:#fff}
+@media(max-width:1180px){nav>span{display:none}}
+@media(max-width:1100px){nav,#listen{gap:6px}nav button{padding-inline:13px 10px;gap:6px}}
 
 /* A phone, or a tablet held upright: the tafsir goes under the page */
 @media(max-width:899px),(max-aspect-ratio:1/1){
  :root{--side:12px;--top:60px;--fs:calc((100vw - 32px)/17)}
  body{display:block;overflow:auto;height:auto}
  nav{position:sticky;top:0;z-index:2;height:var(--top);background:var(--land);gap:6px}
- nav span{display:none}
- nav button{flex:auto;justify-content:center;padding-inline:8px;gap:4px;font-size:clamp(12.5px,3.6vw,17px)}
+ nav>span,nav img{display:none}
+ #listen{position:fixed;inset:auto 66px 0;height:64px;gap:6px;justify-content:center;margin:0}
+ nav #listen button{flex:0 1 auto}nav #listen #play{flex:none}
+ nav button{flex:auto;min-width:0;overflow:hidden;justify-content:center;padding-inline:8px;gap:4px;font-size:clamp(12.5px,3.6vw,17px)}
  #quran{margin:7px auto}
  #tafsir{margin:16px 0 0;border:0;border-top:1px solid var(--line);padding:16px 16px 90px;overflow:visible}
  #tafsir section{scroll-margin-top:calc(var(--top) + 8px)}
  body::after{content:"";position:fixed;inset:auto 0 0;height:64px;background:var(--land);border-top:1px solid var(--line)} /* the arrows never lie over the text */
  .turn{position:fixed;bottom:8px;z-index:2}#back{inset-inline-start:16px}#next{inset-inline-end:16px}
 }
+@media(min-width:600px) and (max-aspect-ratio:1/1){:root{--fs:min((100vw - 32px)/17,(100dvh - 160px)/26.1)}} /* the whole page is in view */
+@media(max-width:480px){nav>button svg{display:none}nav button{padding-inline:6px}#again span:has(+b:not(:empty)){display:none}}
 </style>
 
+<h1>المصحف وتفسير السعدي</h1>
 <nav>
+  <img src="brand/logo.svg" alt="">
   <button data-menu="surah" aria-haspopup="true" aria-expanded="false"></button>
   <button data-menu="juz" aria-haspopup="true" aria-expanded="false"></button>
   <button data-menu="page" aria-haspopup="true" aria-expanded="false"></button>
   <button data-menu="ayah" aria-haspopup="true" aria-expanded="false"></button>
+  <div id="listen">
+    <button id="play"></button>
+    <button data-menu="voice" aria-haspopup="true" aria-expanded="false"></button>
+    <button id="again" popovertarget="repeat"><span>التكرار</span><b></b><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+  </div>
   <span>تفسير السعدي</span>
 </nav>
 <button class="turn" id="back" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -87,6 +138,15 @@ nav [aria-expanded=true]{color:var(--pick)}
 <article id="tafsir" aria-label="تفسير السعدي" tabindex="-1"></article>
 <button class="turn" id="next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
 <div id="menu" popover></div>
+<form id="repeat" popover aria-label="إعدادات التكرار">
+  <p>من<select name="s1" aria-label="من سورة"></select><select name="a1" aria-label="من آية"></select></p>
+  <p>إلى<select name="s2" aria-label="إلى سورة"></select><select name="a2" aria-label="إلى آية"></select></p>
+  <label for="times">تكرار كل آية</label><select name="times" id="times"></select>
+  <label for="rounds">تكرار الفقرة</label><select name="rounds" id="rounds"></select>
+  <label for="wait">الانتظار بين التلاوات</label><select name="wait" id="wait"></select>
+  <div><button>ابدأ</button><button type="button" id="quit">إيقاف التكرار</button></div>
+</form>
+<p id="note" popover="manual" role="status"></p>
 
 <script type="module">
 const $ = id => document.getElementById(id);
@@ -97,6 +157,17 @@ const { surahs, pages, juz } = index;
 
 // What is open. picked: one verse was chosen, so it is marked on both pages.
 let page = 1, surah = 1, ayah = 1, picked = false;
+
+// The recitations: reciter, style, folder
+const AUDIO = "https://everyayah.com/data";
+const voices = [
+  ["الحصري", "مرتل", "Husary_128kbps"], ["الحصري", "مجود", "Husary_128kbps_Mujawwad"], ["الحصري", "معلم", "Husary_Muallim_128kbps"],
+  ["المنشاوي", "مرتل", "Minshawy_Murattal_128kbps"], ["المنشاوي", "مجود", "Minshawy_Mujawwad_192kbps"], ["المنشاوي", "معلم", "Minshawy_Teacher_128kbps"],
+];
+let voice = 0; try { if (voices[localStorage.getItem("voice")]) voice = +localStorage.getItem("voice"); } catch {}
+const audio = new Audio();
+let on = false, now, coming, plan, repeat = null, resting = false, stale = false; // explained under "Listening"
+const pageOf = c => pages[c.s - 1][c.a - 1];
 
 // The letters of each page are a font of their own, so a page is shown only when its font is here.
 const loaded = {};
@@ -113,23 +184,31 @@ function el(tag, text, cls) {
 
 const sideBySide = () => getComputedStyle(document.body).display === "grid";
 
-let turn = 0;
+function label() {
+  const say = { surah: `سورة ${surahs[surah - 1][0]}`, juz: `الجزء ${num(juz.findLastIndex(x => x <= page) + 1)}`, page: `الصفحة ${num(page)}`, ayah: `الآية ${num(ayah)}`, voice: `${voices[voice][0]} <b>${voices[voice][1]}</b>` };
+  for (const b of document.querySelectorAll("[data-menu]")) b.innerHTML = `<span>${say[b.dataset.menu]}</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>`;
+}
+
+let turn = 0, shown;
 async function open(p, s, a, mark = false) {
   const mine = ++turn;
   const d = await load(p);
   if (d.l.some(l => l[0] === "b")) await font(1); // the basmalah is set in the letters of page 1
   if (mine !== turn) return; // another page was asked for meanwhile
   const fresh = p !== page || !$("quran").firstChild;
+  if (s == null && now && !now.basmalah && pageOf(now) === p) [s, a, mark] = [now.s, now.a, true]; // back on the page that is being recited
   if (s == null) [s, a] = d.l.find(l => Array.isArray(l[0]))[0];
   [page, surah, ayah, picked] = [p, s, a, mark];
   if (fresh) draw(d);
   for (const x of document.querySelectorAll("[data-s]")) x.classList.toggle("on", picked && +x.dataset.s === surah && +x.dataset.a <= ayah && ayah <= +x.dataset.b);
   const at = [...$("tafsir").querySelectorAll("section")].findLast(x => +x.dataset.s < surah || (+x.dataset.s === surah && +x.dataset.a <= ayah));
   const first = at && at === $("tafsir").querySelector("section");
-  if (sideBySide()) $("tafsir").scrollTo({ top: !at || first ? 0 : (at.previousElementSibling?.tagName === "H2" ? at.previousElementSibling : at).offsetTop - $("tafsir").offsetTop - 4, behavior: fresh ? "instant" : "smooth" });
+  const same = on && at === shown; // while she listens, the tafsir moves only when the recitation comes to its next passage
+  shown = at;
+  if (same) ;
+  else if (sideBySide()) $("tafsir").scrollTo({ top: !at || first ? 0 : (at.previousElementSibling?.tagName === "H2" ? at.previousElementSibling : at).offsetTop - $("tafsir").offsetTop - 4, behavior: fresh ? "instant" : "smooth" });
   else if (fresh) scrollTo(0, 0);
-  const say = { surah: surahs[surah - 1][0], juz: `الجزء ${num(juz.findLastIndex(x => x <= page) + 1)}`, page: `الصفحة ${num(page)}`, ayah: `الآية ${num(ayah)}` };
-  for (const b of document.querySelectorAll("[data-menu]")) b.innerHTML = `${say[b.dataset.menu]}<svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>`;
+  label();
   $("back").disabled = page === 1; $("next").disabled = page === 604;
   const here = picked ? `#${surah}:${ayah}` : `#${page}`;
   history.replaceState(null, "", here);
@@ -186,16 +265,34 @@ addEventListener("keydown", e => {
   else return;
   e.preventDefault();
 });
-$("quran").onclick = e => { const x = e.target.closest("[data-s]"); if (x) go(+x.dataset.s, +x.dataset.a).then(() => { if (!sideBySide()) $("tafsir").querySelector(".on")?.scrollIntoView({ behavior: "smooth" }); }); };
-$("tafsir").onclick = e => { const x = e.target.closest("section"); if (x && !String(getSelection())) go(+x.dataset.s, pages[x.dataset.s - 1].indexOf(page) + 1 > +x.dataset.a ? pages[x.dataset.s - 1].indexOf(page) + 1 : +x.dataset.a); };
+// Choosing a verse or a surah moves the recitation there too, if it is on. Turning pages does not.
+const choose = (s, a, mark) => on ? listen(s, a, inside(repeat, s, a) ? repeat : null) : go(s, a, mark);
+$("quran").onclick = async e => {
+  const x = e.target.closest("[data-s]");
+  if (!x) return;
+  const quiet = !on;
+  await choose(+x.dataset.s, +x.dataset.a);
+  if (quiet && !sideBySide()) $("tafsir").querySelector(".on")?.scrollIntoView({ behavior: "smooth" });
+};
+$("tafsir").onclick = e => {
+  const x = e.target.closest("section");
+  if (x && !on && !String(getSelection())) go(+x.dataset.s, Math.max(+x.dataset.a, pages[x.dataset.s - 1].indexOf(page) + 1)); // a passage can begin on the page before
+};
 
 // The menus: how many choices, which one is on, how a choice looks, what it opens, and the width of a choice
 const menus = {
-  surah: () => [114, surah, i => `<small>${num(i)}</small>${surahs[i - 1][0]}`, i => go(i, 1, false), 104],
+  surah: () => [114, surah, i => `<small>${num(i)}</small>${surahs[i - 1][0]}`, i => choose(i, 1, false), 104],
   juz: () => [30, juz.findLastIndex(x => x <= page) + 1, num, i => open(juz[i - 1]), 74],
   page: () => [604, page, num, i => open(i), 58],
-  ayah: () => [surahs[surah - 1][1], ayah, num, i => go(surah, i), 58],
+  ayah: () => [surahs[surah - 1][1], ayah, num, i => choose(surah, i), 58],
+  voice: () => [6, voice + 1, i => `<small>${voices[i - 1][0]}</small>${voices[i - 1][1]}`, i => speakWith(i - 1), 100],
 };
+// Put a small panel under its button, or over it when the button is at the foot of the screen
+function place(box, b, width) {
+  const r = b.getBoundingClientRect(), low = r.top > innerHeight / 2;
+  const left = Math.max(12, Math.min(innerWidth - width - 12, r.left + r.width / 2 - width / 2));
+  box.style.inset = `${low ? "auto" : `${r.bottom + 10}px`} auto ${low ? `${innerHeight - r.top + 14}px` : "auto"} ${left}px`;
+}
 let from; // the button whose menu is open
 for (const b of document.querySelectorAll("[data-menu]")) {
   b.popoverTargetElement = $("menu");
@@ -203,14 +300,15 @@ for (const b of document.querySelectorAll("[data-menu]")) {
   b.addEventListener("click", e => {
     e.preventDefault();
     if (from === b) return $("menu").hidePopover();
-    const [count, on, look, choose, cell] = menus[b.dataset.menu]();
+    const [count, chosen, look, act, cell] = menus[b.dataset.menu]();
     $("menu").hidePopover();
-    $("menu").className = b.dataset.menu === "surah" ? "names" : "";
+    $("menu").className = { surah: "names", voice: "few" }[b.dataset.menu] ?? "";
+    if (b.dataset.menu === "voice") place($("menu"), b, 360); else $("menu").style.inset = "";
     $("menu").style.setProperty("--cell", `${cell}px`);
     $("menu").replaceChildren(...Array.from({ length: count }, (_, i) => {
-      const x = el("button", null, i + 1 === on ? "on" : "");
+      const x = el("button", null, i + 1 === chosen ? "on" : "");
       x.innerHTML = look(i + 1);
-      x.onclick = () => { $("menu").hidePopover(); choose(i + 1); };
+      x.onclick = () => { $("menu").hidePopover(); act(i + 1); };
       return x;
     }));
     $("menu").showPopover({ source: b });
@@ -219,6 +317,155 @@ for (const b of document.querySelectorAll("[data-menu]")) {
   });
 }
 $("menu").addEventListener("beforetoggle", e => { if (e.newState === "closed" && from) { from.setAttribute("aria-expanded", false); const b = from; setTimeout(() => { if (from === b && !$("menu").matches(":popover-open")) from = null; }); } });
+
+// ---- Listening ----
+// A plan gives the clips one after the other: a verse, or the basmalah before the first verse of a surah.
+//   now, coming     the clip being recited and the one after it
+//   on              it is playing, and not paused
+//   resting         the wait between two recitations, which is played as silence so that it can be paused like any clip
+//   repeat          { from, to, times, rounds, wait } while her repetition settings are in use
+function* recitation(s, a, r) {
+  const to = r ? r.to : [114, 6];
+  for (let round = 1; round <= (r?.rounds ?? 1); round++) {
+    let [x, y] = round === 1 ? [s, a] : r.from;
+    while (x < to[0] || (x === to[0] && y <= to[1])) {
+      if (y === 1 && x !== 1 && x !== 9) yield { s: x, a: y, basmalah: true };
+      for (let time = 1; time <= (r?.times ?? 1); time++) yield { s: x, a: y, time, round };
+      if (++y > surahs[x - 1][1]) { x++; y = 1; }
+    }
+  }
+}
+const inside = (r, s, a) => !!r && (s > r.from[0] || (s === r.from[0] && a >= r.from[1])) && (s < r.to[0] || (s === r.to[0] && a <= r.to[1]));
+
+const pad = n => String(n).padStart(3, "0");
+const file = c => `${AUDIO}/${voices[voice][2]}/${c.basmalah ? "001001" : pad(c.s) + pad(c.a)}.mp3`;
+const kept = new Map(); // address: the clip, downloaded ahead so that there is no gap before it
+async function keep(c) {
+  const url = c && file(c);
+  if (!url || kept.has(url)) return;
+  kept.set(url, null);
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw Error(url);
+    kept.set(url, URL.createObjectURL(await r.blob()));
+  } catch { kept.delete(url); }
+  const needed = [now, coming].filter(Boolean).map(file);
+  for (const [u, clip] of kept) if (clip && !needed.includes(u)) { URL.revokeObjectURL(clip); kept.delete(u); }
+}
+let hush;
+function silence(seconds) {
+  const n = Math.ceil(seconds * 8000), b = new DataView(new ArrayBuffer(44 + n));
+  [0x52494646, 0, 0x57415645, 0x666d7420].forEach((x, i) => b.setUint32(i * 4, x)); // RIFF, WAVE, fmt
+  b.setUint32(4, 36 + n, true); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true);
+  b.setUint32(36, 0x64617461); b.setUint32(40, n, true); // data
+  new Uint8Array(b.buffer, 44).fill(128);
+  URL.revokeObjectURL(hush);
+  return hush = URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+}
+
+function sound(src) {
+  stale = false;
+  audio.src = src;
+  audio.play().catch(e => { if (e.name === "NotAllowedError") { on = false; paint(); } });
+}
+const say = c => sound(kept.get(file(c)) ?? file(c));
+function listen(s, a, r = null) {
+  [repeat, plan, now, resting, on] = [r, recitation(s, a, r), null, false, true];
+  coming = plan.next().value;
+  return advance();
+}
+async function advance() {
+  if (repeat?.wait && coming && now && !now.basmalah && !resting) { resting = true; return sound(silence(audio.duration * repeat.wait)); }
+  const before = now;
+  [resting, now, coming] = [false, coming, plan.next().value];
+  if (!now) { on = false; repeat = null; return paint(); }
+  say(now);
+  keep(coming);
+  paint();
+  if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: `سورة ${surahs[now.s - 1][0]}، الآية ${num(now.a)}`, artist: `${voices[voice][0]}، ${voices[voice][1]}` });
+  // Go along with the recitation, unless she has turned to another page to read
+  const along = !before || page === pageOf(before);
+  if (along && !(picked && surah === now.s && ayah === now.a)) await go(now.s, now.a, !now.basmalah);
+}
+function toggle() {
+  if (on) { on = false; audio.pause(); return paint(); }
+  if (now && pageOf(now) === page && (!picked || (surah === now.s && ayah === now.a))) {
+    on = true; paint();
+    return stale ? (resting = false, say(now)) : audio.play();
+  }
+  listen(surah, ayah, inside(repeat, surah, ayah) ? repeat : null);
+}
+function speakWith(i) {
+  voice = i;
+  try { localStorage.setItem("voice", i); } catch {}
+  label();
+  stale = true;
+  if (on) { resting = false; say(now); keep(coming); }
+}
+function paint() {
+  $("play").innerHTML = `<svg viewBox="0 0 24 24"><path d="${on ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M8 5v14l11-7z"}"/></svg>`;
+  $("play").setAttribute("aria-label", on ? "إيقاف مؤقت" : "استماع");
+  $("again").classList.toggle("on", !!repeat);
+  const [n, of] = !repeat || !now?.time ? [] : repeat.times > 1 ? [now.time, repeat.times] : [now.round, repeat.rounds];
+  $("again").querySelector("b").textContent = of > 1 ? (of === Infinity ? num(n) : `${num(n)} من ${num(of)}`) : "";
+}
+audio.onended = advance;
+audio.onplay = () => { if (!on) { on = true; paint(); } }; // from the keys of the device
+audio.onpause = () => { if (on && !audio.ended && audio.currentTime > 0) { on = false; paint(); } };
+audio.onerror = () => {
+  [on, stale] = [false, true];
+  paint();
+  $("note").textContent = "تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.";
+  $("note").showPopover();
+  setTimeout(() => $("note").hidePopover(), 6000);
+};
+$("play").onclick = toggle;
+addEventListener("keydown", e => { if (e.key === " " && !e.target.closest("button,select,[popover]")) { e.preventDefault(); toggle(); } });
+
+// Her repetition settings
+const form = $("repeat").elements;
+const fill = (select, list, value) => { select.replaceChildren(...list.map(([v, text]) => new Option(text, v))); select.value = value; };
+const names = surahs.map(([name], i) => [i + 1, `${num(i + 1)}. ${name}`]);
+const verses = s => Array.from({ length: surahs[s - 1][1] }, (_, i) => [i + 1, `الآية ${num(i + 1)}`]);
+const counts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 100, Infinity].map(n => [n, n === 1 ? "بدون تكرار" : n === 2 ? "مرتان" : n === Infinity ? "بلا توقف" : `${num(n)} ${n > 10 ? "مرة" : "مرات"}`]);
+const waits = [[0, "بدون انتظار"], [0.5, "نصف مدة التلاوة"], [1, "نفس مدة التلاوة"], [1.5, "مرة ونصف مدة التلاوة"]];
+let last = { times: 1, rounds: 1, wait: 0 };
+try { last = { ...last, ...Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem("repeat")) ?? {}).map(([k, v]) => [k, v ?? Infinity])) }; } catch {}
+$("repeat").addEventListener("beforetoggle", e => {
+  $("again").setAttribute("aria-expanded", e.newState === "open");
+  if (e.newState !== "open") return;
+  place($("repeat"), $("again"), Math.min(400, innerWidth - 24));
+  // The passage she used last, while she is still on its pages. Otherwise, from this verse to the end of the page.
+  const near = last.from && page >= pageOf({ s: last.from[0], a: last.from[1] }) && page <= pageOf({ s: last.to[0], a: last.to[1] });
+  const { from, to } = repeat ?? (near ? last : { from: [surah, ayah], to: [surah, pages[surah - 1].lastIndexOf(page) + 1] });
+  fill(form.s1, names, from[0]); fill(form.a1, verses(from[0]), from[1]);
+  fill(form.s2, names, to[0]); fill(form.a2, verses(to[0]), to[1]);
+  fill(form.times, counts, last.times); fill(form.rounds, counts, last.rounds); fill(form.wait, waits, last.wait);
+  $("quit").hidden = !repeat;
+});
+$("repeat").onchange = e => { // keep the end after the beginning
+  const v = Object.fromEntries(["s1", "a1", "s2", "a2"].map(k => [k, +form[k].value]));
+  if (e.target === form.s1) { fill(form.a1, verses(v.s1), 1); form.s2.value = v.s1; fill(form.a2, verses(v.s1), surahs[v.s1 - 1][1]); }
+  if (e.target === form.s2) { fill(form.a2, verses(v.s2), surahs[v.s2 - 1][1]); if (v.s2 < v.s1) { form.s1.value = v.s2; fill(form.a1, verses(v.s2), 1); } }
+  if (v.s1 === v.s2 && v.a2 < v.a1) { if (e.target === form.a1) form.a2.value = v.a1; if (e.target === form.a2) form.a1.value = v.a2; }
+};
+$("repeat").onsubmit = e => {
+  e.preventDefault();
+  last = { from: [+form.s1.value, +form.a1.value], to: [+form.s2.value, +form.a2.value], times: +form.times.value, rounds: +form.rounds.value, wait: +form.wait.value };
+  try { localStorage.setItem("repeat", JSON.stringify({ times: last.times, rounds: last.rounds, wait: last.wait })); } catch {}
+  $("repeat").hidePopover();
+  listen(...last.from, last);
+};
+$("quit").onclick = () => { // the recitation goes on from here without repeating
+  $("repeat").hidePopover();
+  [repeat, plan] = [null, recitation(now.s, now.a, null)];
+  plan.next(); if (now.a === 1 && now.s !== 1 && now.s !== 9 && !now.basmalah) plan.next();
+  coming = plan.next().value;
+  if (on) keep(coming);
+  paint();
+};
+paint();
 
 // Open where she stopped. An address can name a page (#3) or a verse (#2:6).
 function start(here) {
